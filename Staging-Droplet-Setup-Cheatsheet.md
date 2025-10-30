@@ -1,0 +1,58 @@
+Quick start guide to setting up a new DO droplet for hosting or development/staging.
+
+## Digital Ocean Setup
+
+To begin, we must first create a project and environment within DO.
+
+### Create a New Project
+
+- Start a new project within our [Devoted Digital Ocean Team](https://cloud.digitalocean.com/droplets?i=d99713).
+- Give the project a meaningful, unique name related to the customer or site name.
+- Match the repo name, if possible.
+
+### Create a Droplet
+
+Within the project, create a new droplet. For most small projects or staging environments, choose the following settings:
+
+#### Typical Droplet Settings
+| Field | Setting | Notes |
+|---|---|---|
+|Region|New York|Or choose a location close to the client|
+|Image|Ubuntu|Latest LTS Version|
+|Droplet Type|Basic / Shared CPU|
+|CPU Options|Regular SSD|
+|Size|Select the smallest option appropriate for the project; you can always upsize it later.|Previously, we've needed at least a 2GB CPU to run a basic LAMP `docker-compose` environment|
+|Backups|Off|See details below.|
+|Authentication|SSH Key|
+|Additional Options|Enable only if necessary.|
+|Hostname|Match the repo name if possible. Append `-dev` for development/staging servers or `-prod` for production. |
+
+**Backup Notes:** typically we leave automated backups off until content entry begins. Database backups are automatically created during the development process (db exports for local dev, Tugboat, etc). During this phase, frequent backups (typically daily) are a byproduct of the work being done, making automated backups somewhat redundant. Since automated backups incur a cost, we typically leave them off until necessary. Once content entry begins, we enable automated backups and leave them on until launch (or forever, if we are hosting the project).
+
+### Configure Firewall
+
+- Droplet dashboard > Networking > Firewall
+- Use the existing Devoted firewall config where possible.
+
+## Initial Server Setup
+
+See also [Digital Ocean's Initial Setup Guide for Ubuntu](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu)
+
+1. Open the DO console for the droplet or ssh from your machine.
+2. Create a user for the project: `adduser projectuser`
+3. Grant admin privileges to the project user: `usermod -aG sudo projectuser`
+4. Enable SSH for the project user (copy the config from root): `rsync --archive --chown=projectuser:projectuser ~/.ssh /home/projectuser`
+5. Exit the root SSH session and open a new one using the project user you just created.
+
+## Create Backup Directories
+
+ttktktkttktkt
+
+## Clone Repo to Droplet
+
+tktktkttk
+
+## Setup Deployment Action
+
+tktktkttk
+
