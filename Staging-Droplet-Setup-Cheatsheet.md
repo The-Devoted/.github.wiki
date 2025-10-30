@@ -56,7 +56,16 @@ See also [Digital Ocean's Initial Setup Guide for Ubuntu](https://www.digitaloce
 
 ## Create Backup Directories
 
-ttktktkttktkt
+In the home directory for the project user you just created, create the following directories:
+
+`mkdir directory_name`
+
+| Directory | Purpose |
+|---|---|
+|`backup_assets`|Creating and storing zip archives of the project's image/file uploads (for example, the `wp-content/uploads` directory in WordPress|
+|`backup_db`|Storing database backups / sql dumps|
+
+These directories will be accessed by 1) tools that setup the local dev environment and 2) Tugboat preview instances.
 
 ## Clone Repo to Droplet
 
