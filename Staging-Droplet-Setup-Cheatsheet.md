@@ -1,7 +1,7 @@
 Quick start guide for: 
 
 1. Setting up a new DO droplet for hosting or development/staging.
-2. tktktkt_docker
+2. Installing Docker on the droplet.
 3. Setting up automatic deployment actions from GitHub to the droplet.
 
 ## Digital Ocean Setup
@@ -51,6 +51,8 @@ See also [Digital Ocean's Initial Setup Guide for Ubuntu](https://www.digitaloce
 3. Grant admin privileges to the project user: `usermod -aG sudo projectuser`
 4. Enable SSH for the project user (copy the config from root): `rsync --archive --chown=projectuser:projectuser ~/.ssh /home/projectuser`
 5. Exit the root SSH session and open a new one using the project user you just created.
+6. Verify if Docker is installed: `which docker`
+7. Install Docker if it is not installed: [DO Guide to Install Docker on Ubuntu](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04)
 
 ## Create Backup Directories
 
