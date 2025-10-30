@@ -1,4 +1,8 @@
-Quick start guide to setting up a new DO droplet for hosting or development/staging.
+Quick start guide for: 
+
+1. Setting up a new DO droplet for hosting or development/staging.
+2. tktktkt_docker
+3. Setting up automatic deployment actions from GitHub to the droplet.
 
 ## Digital Ocean Setup
 
