@@ -16,7 +16,9 @@ To begin, we must first create a project and environment within DO.
 
 ### Create a Droplet
 
-Within the project, create a new droplet. For most small projects or staging environments, choose the following settings:
+Within the project, create a new droplet.
+
+For most small projects or staging environments, choose the following settings:
 
 #### Typical Droplet Settings
 | Field | Setting | Notes |
@@ -32,6 +34,8 @@ Within the project, create a new droplet. For most small projects or staging env
 |Hostname|Match the repo name if possible. Append `-dev` for development/staging servers or `-prod` for production. |
 
 **Backup Notes:** typically we leave automated backups off until content entry begins. Database backups are automatically created during the development process (db exports for local dev, Tugboat, etc). During this phase, frequent backups (typically daily) are a byproduct of the work being done, making automated backups somewhat redundant. Since automated backups incur a cost, we typically leave them off until necessary. Once content entry begins, we enable automated backups and leave them on until launch (or forever, if we are hosting the project).
+
+[Droplet Features/Plan Details from DO Docs](https://docs.digitalocean.com/products/droplets/details/features/)
 
 ### Configure Firewall
 
