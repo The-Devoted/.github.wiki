@@ -67,9 +67,14 @@ In the home directory for the project user you just created, create the followin
 
 These directories will be accessed by 1) tools that setup the local dev environment and 2) Tugboat preview instances.
 
-## Clone Repo to Droplet
+## Clone the Repo to the Droplet
 
-tktktkttk
+1. First verify an SSH key doesn't already exist. Look for the file: `~/.ssh/id_rsa.pub` in the new user home directory you created earlier.
+2. If there's no public key (likely not for a new user), generate a new one: `ssh-keygen`. Follow the prompts.
+3. Copy the contents of the `id_rsa.pub` file (try vim to quickly see the full key).
+4. In a browser window, add a new key in your GitHub settings: `Profile > Settings > SSH and GPG keys > New SSH key`.
+5. Give the key a meaningful title that indicates the project name and server type: `ProjectName on DO Droplet`.
+5. Back in the Droplet terminal, clone the repo: `git clone git@github.com:user_or_org_name/repo.git`
 
 ## Setup Deployment Action
 
