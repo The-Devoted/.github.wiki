@@ -76,6 +76,23 @@ These directories will be accessed by 1) tools that setup the local dev environm
 5. Give the key a meaningful title that indicates the project name and server type: `ProjectName on DO Droplet`.
 5. Back in the Droplet terminal, clone the repo: `git clone git@github.com:user_or_org_name/repo.git`
 
+## Initial Start of Docker Environment on Droplet
+
+You'll likely need to add the newly-created user to the `docker` group before you can run `docker` commands. See [Manage Docker as a non-root user](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user).
+
+This error indicates the user lacks permission to run Docker:
+
+```
+permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Head "[some_location_or_image]": dial unix /var/run/docker.sock: connect: permission denied
+```
+
+1. Create the `docker` group if it does not already exist: `sudo groupadd docker`.
+2. Add your user to the `docker` group: `sudo usermod -aG docker $USER`.
+3. Log out/in, or reboot the Droplet. You may need to use the DO Console to reboot.
+4. After reboot, test with `docker run hello-world`.
+5. Switch to the project directory and run `docker compose up -d` to start the docker environment.
+6. Verify the project is visible at the port Docker is serving the site (likely `:8000`).
+
 ## Setup Deployment Action
 
 tktktkttk
