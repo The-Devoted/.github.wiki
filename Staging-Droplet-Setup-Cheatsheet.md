@@ -82,9 +82,7 @@ You'll likely need to add the newly-created user to the `docker` group before yo
 
 This error indicates the user lacks permission to run Docker:
 
-```
-permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Head "[some_location_or_image]": dial unix /var/run/docker.sock: connect: permission denied
-```
+> ``` permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Head "[some_location_or_image]": dial unix /var/run/docker.sock: connect: permission denied ```
 
 1. Create the `docker` group if it does not already exist: `sudo groupadd docker`.
 2. Add your user to the `docker` group: `sudo usermod -aG docker $USER`.
