@@ -94,6 +94,11 @@ This error indicates the user lacks permission to run Docker:
 
 The site should now be ready for development 😄 
 
+### Optional: Configure Port Availability
+
+1. tkttktkt install caddy https://caddyserver.com/docs/install#debian-ubuntu-raspbian
+2. reverse proxy instructions https://caddyserver.com/docs/quick-starts/reverse-proxy
+
 ## Setup Deployment Action
 
 tktktkttk
