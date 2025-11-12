@@ -1,7 +1,7 @@
 Quick start guide for: 
 
 1. Setting up a new DO droplet for hosting or development/staging.
-2. Installing Docker on the droplet.
+2. Installing and starting a Docker Environment on the droplet.
 3. Setting up automatic deployment actions from GitHub to the droplet.
 
 ## Digital Ocean Setup
@@ -90,6 +90,9 @@ This error indicates the user lacks permission to run Docker:
 4. After reboot, test with `docker run hello-world`.
 5. Switch to the project directory and run `docker compose up -d` to start the docker environment.
 6. Verify the project is visible at the port Docker is serving the site (likely `:8000`).
+7. For WordPress, follow the setup/install process _or_ import an existing database (via `docker exec` or phpMyAdmin).
+
+The site should now be ready for development 😄 
 
 ## Setup Deployment Action
 
