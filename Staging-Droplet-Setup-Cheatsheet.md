@@ -106,5 +106,15 @@ The site should now be ready for development 😄
 
 ## Setup Deployment Action
 
-tktktkttk
+We'll use ssh to connect to the Droplet and pull repo updates. To do that, we must first create repository secrets that can be used by the action.
 
+Create the following repository secrets in your project's settings: `Repo_Name > Settings > Secrets & Variables > Actions > Repository Secrets > New repository secret`
+
+| Secret | Name Example<br />_Assuming a Development Server_ | Value |
+|---|---|---|
+| Host | `DO_DEV_HOST` | Domain or IP Address of the Droplet |
+| Port | `DO_DEV_PORT` | Port on the Droplet to connect to via SSH, typically `22` |
+| Username | `DO_DEV_USERNAME` | Username you created above |
+| Key | `DO_DEV_SSH_KEY` | SSH key for the user, see above |
+
+https://github.com/appleboy/ssh-action
