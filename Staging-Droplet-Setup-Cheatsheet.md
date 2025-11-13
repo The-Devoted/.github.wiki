@@ -106,15 +106,39 @@ The site should now be ready for development 😄
 
 ## Setup Deployment Action
 
-We'll use ssh to connect to the Droplet and pull repo updates. To do that, we must first create repository secrets that can be used by the action.
+We'll use ssh to connect to the Droplet and pull repo updates automatically. To do that, we must first create repository secrets that can be used by the action.
 
 Create the following repository secrets in your project's settings: `Repo_Name > Settings > Secrets & Variables > Actions > Repository Secrets > New repository secret`
 
-| Secret | Name Example<br />_Assuming a Development Server_ | Value |
+| Secret | Name Suggestion* | Value |
 |---|---|---|
 | Host | `DO_DEV_HOST` | Domain or IP Address of the Droplet |
 | Port | `DO_DEV_PORT` | Port on the Droplet to connect to via SSH, typically `22` |
 | Username | `DO_DEV_USERNAME` | Username you created above |
 | Key | `DO_DEV_SSH_KEY` | SSH key for the user, see above |
 
-https://github.com/appleboy/ssh-action
+*_Name suggestions/example for a development server, ie "<u>D</u>igital <u>O</u>cean Dev ______"._
+
+Next, configure the [action](https://docs.github.com/en/actions) that tells GitHub what to do.
+
+1. Create a `.github/workflows` directory in your project if it does not already exist.
+2. Create a new YAML file in this directory with a name that describes what the action will do. For example, `deploy-dev.yml` to deploy to a development server.
+3. Configure your action to deploy on pushes to the `dev` branch, or whichever branch is appropriate for your task. See [GitHub Action Workflow Syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) for details on how to configure a GitHub Action.
+4. Use the [Appleboy SSH Action](https://github.com/appleboy/ssh-action) to connect to the Droplet.
+5. Pass the Appleboy action the repository secrets you created above.
+6. Pass the Appleboy action a script to run once the ssh connection has been made. See the example below.
+
+```
+script: |
+    cd repo_name
+    git checkout dev
+    git pull origin dev
+    docker compose down
+    docker compose up -d
+```
+
+Example script for deployment:
+
+1. Go to the project directory.
+2. Checkout the branch you want to deploy and pull it.
+3. Stop and restart Docker.
