@@ -71,8 +71,9 @@ These directories will be accessed by 1) tools that setup the local dev environm
 
 1. First verify an SSH key doesn't already exist. Look for the file: `~/.ssh/id_rsa.pub` in the new user home directory you created earlier.
 2. If there's no public key (likely not for a new user), generate a new one: `ssh-keygen`. Follow the prompts.
-3. Copy the contents of the `id_rsa.pub` file (try vim to quickly see the full key).
-4. In a browser window, add a new key in your GitHub settings: `Profile > Settings > SSH and GPG keys > New SSH key`.
+3. Copy the contents of the `id_rsa.pub` file (use vim or `cat id_rsa.pub`).
+4. Paste the public key into `authorized_keys`.
+4. In a browser window, add a new key in your GitHub settings: `Profile > Settings > SSH and GPG keys > New SSH key`. Paste the public key here also.
 5. Give the key a meaningful title that indicates the project name and server type: `ProjectName on DO Droplet`.
 5. Back in the Droplet terminal, clone the repo: `git clone git@github.com:user_or_org_name/repo.git`
 
