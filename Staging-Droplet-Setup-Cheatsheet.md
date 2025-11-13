@@ -93,7 +93,7 @@ This error indicates the user lacks permission to run Docker:
 6. Verify the project is visible at the port Docker is serving the site (likely `:8000`).
 7. For WordPress, follow the setup/install process _or_ import an existing database (via `docker exec` or phpMyAdmin).
 
-The site should now be ready for development 😄 
+The site should now be ready for development 🎉 
 
 ## Setup Deployment Action
 
