@@ -39,7 +39,7 @@ For most small projects or staging environments, choose the following settings:
 
 ### Configure Firewall
 
-- Droplet dashboard > Networking > Firewall
+- Go to your Droplet's dashboard, then `Networking > Firewall`
 - Use the existing Devoted firewall config where possible.
 
 ## Initial Server Setup
@@ -94,21 +94,15 @@ This error indicates the user lacks permission to run Docker:
 
 The site should now be ready for development 😄 
 
-### Optional: Configure Port Availability & SSL
-
-1. tktktk install caddy https://caddyserver.com/docs/install#debian-ubuntu-raspbian
-2. tktktk reverse proxy instructions https://caddyserver.com/docs/quick-starts/reverse-proxy
-3. tktktk mask the port
-4. tktktk SSL. review:
-
-- https://caddyserver.com/docs/caddyfile/directives/tls#zerossl
-- https://zerossl.com/
-
 ## Setup Deployment Action
 
-We'll use ssh to connect to the Droplet and pull repo updates automatically. To do that, we must first create repository secrets that can be used by the action.
+We'll use SSH in a [GitHub Action](https://docs.github.com/en/actions) to connect to the Droplet and pull repo updates automatically. To do that, we must first create repository secrets that can be used by the action.
 
-Create the following repository secrets in your project's settings: `Repo_Name > Settings > Secrets & Variables > Actions > Repository Secrets > New repository secret`
+Open your repository's secrets settings by going to:
+
+> Settings > Secrets & Variables > Actions > Repository Secrets > New repository secret
+
+...and create the following secrets:
 
 | Secret | Name Suggestion* | Value |
 |---|---|---|
@@ -117,7 +111,7 @@ Create the following repository secrets in your project's settings: `Repo_Name >
 | Username | `DO_DEV_USERNAME` | Username you created above |
 | Key | `DO_DEV_SSH_KEY` | SSH key for the user, see above |
 
-*_Name suggestions/example for a development server, ie "<u>D</u>igital <u>O</u>cean Dev ______"._
+<i>*Name suggestions/example for a development server, ie "<u>D</u>igital <u>O</u>cean Dev ______".</i>
 
 Next, configure the [action](https://docs.github.com/en/actions) that tells GitHub what to do.
 
@@ -142,3 +136,13 @@ Example script for deployment:
 1. Go to the project directory.
 2. Checkout the branch you want to deploy and pull it.
 3. Stop and restart Docker.
+
+## Optional: Configure Port Availability & SSL
+
+1. tktktk install caddy https://caddyserver.com/docs/install#debian-ubuntu-raspbian
+2. tktktk reverse proxy instructions https://caddyserver.com/docs/quick-starts/reverse-proxy
+3. tktktk mask the port
+4. tktktk SSL. review:
+
+- https://caddyserver.com/docs/caddyfile/directives/tls#zerossl
+- https://zerossl.com/
