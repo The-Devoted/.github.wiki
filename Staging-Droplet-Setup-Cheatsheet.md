@@ -132,18 +132,35 @@ script: |
     docker compose up -d
 ```
 
-Example script for deployment:
+What the above example script for deployment does:
 
 1. Go to the project directory.
 2. Checkout the branch you want to deploy and pull it.
 3. Stop and restart Docker.
 
-## Optional: Configure Port Availability & SSL
+## Optional: Configure Port Availability & HTTPS
 
-1. tktktk install caddy https://caddyserver.com/docs/install#debian-ubuntu-raspbian
-2. tktktk reverse proxy instructions https://caddyserver.com/docs/quick-starts/reverse-proxy
-3. tktktk mask the port
-4. tktktk SSL. review:
+To use a domain name, we must configure a reverse proxy for the port Docker is serving the site (for example, `:8000`), and ensure the site is being served over HTTPS. The [Caddy](https://caddyserver.com/) webserver easily automates HTTPS and a reverse proxy.
 
-- https://caddyserver.com/docs/caddyfile/directives/tls#zerossl
-- https://zerossl.com/
+1. Follow Caddy's [Ubuntu Installation Instructions](https://caddyserver.com/docs/install#debian-ubuntu-raspbian).
+2. Create a `Caddyfile` in the project directory using a text editor of your choice, ie `nano Caddyfile`. [Caddyfile Docs](https://caddyserver.com/docs/caddyfile-tutorial)
+3. In the `Caddyfile`, enter the following configuration:
+
+```
+example.com {
+    reverse_proxy :8000
+}
+```
+
+<i>*Replace `example.com` with your domain and replace `:8000` with whatever port your Docker service is using.</i>
+
+4. Start the webserver in the background and verify it's working: `caddy start` or `sudo caddy start`
+5. If you make a change to the `Caddyfile` or change config via command line, don't forget to [reload the server](https://caddyserver.com/docs/command-line#caddy-reload) with `caddy reload`.
+
+[Full List of Caddy Commands](https://caddyserver.com/docs/command-line)
+
+### HTTPS
+
+Caddy will automatically provision a TLS certificate and serve over HTTPS. See Caddy's [Automatic HTTPS Docs](https://caddyserver.com/docs/automatic-https) for details and caveats.
+
+Additional configuration may be needed for Wildcard certificates for subdomains. [Example](https://caddyserver.com/docs/caddyfile/patterns#wildcard-certificates)
