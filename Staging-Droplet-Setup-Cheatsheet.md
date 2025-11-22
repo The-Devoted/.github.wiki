@@ -70,12 +70,13 @@ These directories will be accessed by 1) tools that setup the local dev environm
 ## Clone the Repo to the Droplet
 
 1. First verify an SSH key doesn't already exist. Look for the file: `~/.ssh/id_rsa.pub` in the new user home directory you created earlier.
-2. If there's no public key (likely not for a new user), generate a new one: `ssh-keygen`. Follow the prompts.
-3. Copy the contents of the `id_rsa.pub` file (use vim or `cat id_rsa.pub`).
-4. Paste the public key into `authorized_keys`.
-4. In a browser window, add a new key in your GitHub settings: `Profile > Settings > SSH and GPG keys > New SSH key`. Paste the public key here also.
-5. Give the key a meaningful title that indicates the project name and server type: `ProjectName on DO Droplet`.
-5. Back in the Droplet terminal, clone the repo: `git clone git@github.com:user_or_org_name/repo.git`
+1. If there's no public key (likely not for a new user), generate a new one: `ssh-keygen`. Follow the prompts.
+1. Copy the contents of the `id_rsa.pub` file (use vim or `cat id_rsa.pub`).
+1. Paste the public key into `authorized_keys`.
+1. In a browser window, add a new key in your GitHub settings: `Profile > Settings > SSH and GPG keys > New SSH key`. Paste the public key here also.
+1. Give the key a meaningful title that indicates the project name and server type: `ProjectName on DO Droplet`.
+1. Back in the Droplet terminal, clone the repo: `git clone git@github.com:user_or_org_name/repo.git`
+1. Recreate any necessary files excluded by `.gitignore`, such as `.env`.
 
 ## Initial Start of Docker Environment on Droplet
 
@@ -86,14 +87,13 @@ This error indicates the user lacks permission to run Docker:
 > ``` permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Head "[some_location_or_image]": dial unix /var/run/docker.sock: connect: permission denied ```
 
 1. Create the `docker` group if it does not already exist: `sudo groupadd docker`.
-2. Add your user to the `docker` group: `sudo usermod -aG docker $USER`.
-3. Log out/in, or reboot the Droplet. You may need to use the DO Console to reboot.
-4. After reboot, test with `docker run hello-world`.
-5. Switch to the project directory and run `docker compose up -d` to start the docker environment.
-6. Verify the project is visible at the port Docker is serving the site (likely `:8000`).
-7. For WordPress, follow the setup/install process _or_ import an existing database (via `docker exec` or phpMyAdmin).
-
-The site should now be ready for development 🎉 
+1. Add your user to the `docker` group: `sudo usermod -aG docker $USER`.
+1. Log out/in, or reboot the Droplet. You may need to use the DO Console to reboot.
+1. After reboot, test with `docker run hello-world`.
+1. Switch to the project directory and run `docker compose up -d` to start the docker environment.
+1. Run build commands (if any) such as `docker exec container_name npm install` or `docker exec container_name composer install` — refer to your project's documentation.
+1. Verify the project is visible at the port Docker is serving the site (likely `:8000`).
+1. For WordPress, follow the setup/install process _or_ import an existing database (via `docker exec` or phpMyAdmin).
 
 ## Setup Deployment Action
 
