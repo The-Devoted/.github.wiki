@@ -2,4 +2,4 @@
 
 ## Guides & Documentation
 
-* [Staging Droplet Setup Cheatsheet / Quick Start Guide](https://github.com/The-Devoted/.github/wiki/Staging-Droplet-Setup-Cheatsheet)
+TBD 😄 
